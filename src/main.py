@@ -1,5 +1,6 @@
 import re
 from db_supabase import lista_contatos
+from z_api import zapi_service
 
 def formatar_numero_telefone(telefone: str):
     """
@@ -26,9 +27,9 @@ def formatar_numero_telefone(telefone: str):
         return None
 
 def main():
-    print("Iniciando rotina de processamento de contatos...\n")
+    print("Iniciando rotina de envio de mensagens...\n")
     
-    # Busca os contatos através do repositório
+    # Busca os contatos que estão no supabase
     contatos = lista_contatos.buscar_contatos()
     
     if not contatos:
@@ -37,9 +38,13 @@ def main():
 
     # Processa e valida cada contato
     for contato in contatos:
-        nome_contato = contato.get("nome_contato", "Sem Nome")
         numero = contato.get("numero_telefone")
+        nome_contato = contato.get("nome_contato")
         
+        # Tratamento para nomes nulos ou com espaços vazios
+        if not nome_contato.strip():
+            nome_contato = "Sem nome"
+                
         numero_telefone = formatar_numero_telefone(numero)
 
         if nome_contato and numero_telefone:
@@ -48,11 +53,20 @@ def main():
                     'numero_telefone': numero_telefone,
                     'mensagem': f"Olá, {nome_contato} tudo bem com você?"}
 
-            print(data)
+            print(f"Enviando mensagem para {data['nome_contato']} ({data['numero_telefone']})")
+
+            resposta = zapi_service.enviar_mensagem(data["numero_telefone"], data["mensagem"])
+
+            if resposta:
+                print("Mensagem enviada com sucesso!")
+
+            else:
+                print("Falha no envio da mensagem!")
         
         else:
             print(f"Número telefone inválido: {numero}")
-
+    
+    print("Rotina finalizada!")
 
 
 if __name__ == "__main__":
