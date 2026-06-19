@@ -38,28 +38,32 @@ ZAPI_CLIENT_TOKEN=seu_token_de_seguranca_aqui
 **Pré-requisitos:** Este projeto utiliza o gerenciador de pacotes [uv](https://docs.astral.sh/uv/getting-started/installation/) . Caso não o tenha instalado, acesse a documentação oficial para instalar no seu sistema.
 
 1. **Clone o repositório:**
-   **Bash**
 
    ```
    git clone https://github.com/Natan-ls/automacao-envio-mensagem-wpp.git
    cd automacao-envio-mensagem-wpp
    ```
 2. **Crie e ative o ambiente virtual:**
-   **Bash**
+
+   ****No Linux/Mac****
 
    ```
    uv venv
-   source .venv/bin/activate  # No Linux/Mac
-   # ou .venv\Scripts\activate no Windows
+   source .venv/bin/activate
+   ```
+
+   **No Windows**
+
+   ```
+   uv venv
+   source .venv\Scripts\activate
    ```
 3. **Instale as dependências:**
-   **Bash**
 
    ```
    uv sync
    ```
 4. **Execute o script principal:**
-   **Bash**
 
    ```
    python src/main.py
