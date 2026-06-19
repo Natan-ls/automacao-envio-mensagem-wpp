@@ -11,6 +11,10 @@ class Config:
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
+    # Configurações Z-API
+    ZAPI_INSTANCE = os.getenv("ZAPI_INSTANCE")
+    ZAPI_TOKEN = os.getenv("ZAPI_TOKEN")
+    ZAPI_CLIENT_TOKEN = os.getenv("ZAPI_CLIENT_TOKEN")
 
 config = Config()
 
@@ -22,6 +26,14 @@ try:
     if not config.SUPABASE_KEY:
         raise ValueError("Variável de ambiente SUPABASE_KEY ausente no arquivo .env!")
     
+    if not config.ZAPI_INSTANCE:
+        raise ValueError("Variável de ambiente ZAPI_INSTANCE ausente no arquivo .env!")
+        
+    if not config.ZAPI_TOKEN:
+        raise ValueError("Variável de ambiente ZAPI_TOKEN ausente no arquivo .env!")
+
+    if not config.ZAPI_CLIENT_TOKEN:
+        raise ValueError("Variável de ambiente ZAPI_CLIENT_TOKEN ausente no arquivo .env!")
 
 except ValueError as erro:
     print(f"\nErro: {erro}")
