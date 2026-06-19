@@ -10,7 +10,7 @@ class ListaTelefoneRepository:
     """Retorna a lista de contatos do banco de dados."""
     def buscar_contatos(self) -> list:
         try:
-            resposta = self.client.table("lista_telefone").select("*").execute()
+            resposta = self.client.table("lista_telefone").select("nome_contato, numero_telefone").execute()
             return resposta.data
         except Exception as erro:
             print(f"Erro ao realizar consulta: {erro}")
